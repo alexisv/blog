@@ -1,0 +1,10 @@
+digraph G { graph [bgcolor="#101827", pad="0.35", nodesep="0.45", ranksep="0.6", fontname="DejaVu Sans", fontcolor="white", fontsize=19, labelloc=t, splines=ortho]; node [shape=box, style="rounded,filled", color="#5b82a5", fillcolor="#20364a", fontcolor="white", fontname="DejaVu Sans", fontsize=12, margin="0.18,0.13"]; edge [color="#94b8d9", fontcolor="white", fontname="DejaVu Sans", fontsize=10, arrowsize=.8]; label="Offline depot recovery • verified data path"; rankdir=TB;
+portal[label="Broadcom Support Portal
+Entitled manual downloads"]; windows[label="Windows staging • D:/Holodeck/OfflineDepot
+SHA-256 + release-specific files"]; depot[label="Offline Depot appliance • 192.168.86.252:80
+NGINX • /var/www/build/PROD
+COMP • metadata • vsan/hcl",fillcolor="#164b52"]; holo[label="HoloRouter • 192.168.86.251
+Test-OfflineDepotConfiguration"]; installer[label="VCF Installer • 10.1.10.250
+LCM downloads metadata and bundles"]; fail[label="First attempt: HTTPS to TCP 80
+403 / TlsFatalAlert",fillcolor="#69333d",color="#f19ba6"]; fix[label="Lab-only fix: allow HTTP in LCM
+Restart lcm; retry same instance",fillcolor="#225b48",color="#75cfa4"]; portal->windows->depot; depot->holo [xlabel="HTTP validation"]; depot->installer [xlabel="HTTP via HoloRouter"]; installer->fail [color="#f19ba6"]; fail->fix [color="#75cfa4"]; fix->installer [style=dashed,color="#75cfa4"]; }

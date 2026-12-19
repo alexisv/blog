@@ -1,0 +1,7 @@
+digraph G { graph [bgcolor="#101827", pad="0.35", nodesep="0.45", ranksep="0.6", fontname="DejaVu Sans", fontcolor="white", fontsize=19, labelloc=t, splines=ortho]; node [shape=box, style="rounded,filled", color="#5b82a5", fillcolor="#20364a", fontcolor="white", fontname="DejaVu Sans", fontsize=12, margin="0.18,0.13"]; edge [color="#94b8d9", fontcolor="white", fontname="DejaVu Sans", fontsize=10, arrowsize=.8]; label="Windows desktop access • routing and DNS are separate"; rankdir=TB;
+win[label="Windows • 192.168.86.246"]; nrpt[label="NRPT rule for .vcf.lab"]; pi[label="Raspberry Pi • .34
+Normal DNS; route 10.1.0.0/20 via .251"]; hr[label="HoloRouter • .251
+Lab DNS + router",fillcolor="#164b52"]; route[label="IP route to 10.1.0.0/20
+Verify actual Windows next hop"]; sv[label="HTTPS endpoints
+VC .10 • SDDC .5 • NSX .20 • Ops .30
+Installer 10.1.10.250",fillcolor="#293d66"]; win->nrpt;win->pi [xlabel="other DNS"];win->route [xlabel="TCP 443"];nrpt->hr [xlabel="DNS"];route->hr;hr->sv;pi->hr [style=dashed,xlabel="Pi route"]; }

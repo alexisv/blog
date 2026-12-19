@@ -1,0 +1,22 @@
+digraph G { graph [bgcolor="#101827", pad="0.35", nodesep="0.45", ranksep="0.6", fontname="DejaVu Sans", fontcolor="white", fontsize=19, labelloc=t, splines=ortho]; node [shape=box, style="rounded,filled", color="#5b82a5", fillcolor="#20364a", fontcolor="white", fontname="DejaVu Sans", fontsize=12, margin="0.18,0.13"]; edge [color="#94b8d9", fontcolor="white", fontname="DejaVu Sans", fontsize=10, arrowsize=.8]; label="HoloDeck 9.0.2 • single-site management domain"; rankdir=TB;
+subgraph cluster_lan { label="Home LAN • 192.168.86.0/24"; color="#5686ad"; fontcolor="white"; style=rounded; win[label="Windows desktop
+192.168.86.246"]; pi[label="Raspberry Pi
+192.168.86.34 • DNS / routing"]; gw[label="Home router
+192.168.86.1"]; {rank=same;win;pi;gw;} }
+subgraph cluster_r740 { labelloc=b; label="Dell PowerEdge R740 • ESXi 8.0 U3c • 24 cores / 384 GB"; color="#5686ad"; fontcolor="white"; style=rounded;
+sw[label="vSwitch0 • vmnic0 • MTU 1500
+VM Network + Management Network"]; esx[label="Physical ESXi management
+192.168.86.23"]; vc[label="Physical vCenter
+vc-1.deephackmode.io"]; depot[label="Offline Depot
+192.168.86.252"]; hr[label="HoloRouter
+192.168.86.251 / 10.1.10.129
+DNS • routing • automation",fillcolor="#164b52"]; {rank=same;esx;vc;depot;hr;} sw->esx;sw->vc;sw->depot;sw->hr;
+trunk[label="vSwitch-Holodeck • no physical uplink
+Holodeck-Trunk • VLAN 4095 • MTU 9000",fillcolor="#293d66"]; hr->trunk;
+subgraph cluster_nested { labelloc=b; label="Site A • 10.1.0.0/20 • site-a.vcf.lab"; color="#57aeab"; fontcolor="white"; style=rounded;
+inst[label="VCF Installer
+10.1.10.250"]; hosts[label="4 nested ESXi 9.0.2 hosts
+10.1.1.101–104 • 96 GiB each"]; mgmt[label="Nested management cluster • vSAN OSA
+vCenter .10 | SDDC Manager .5 | NSX .20
+Operations .30 + collector + fleet management"]; {rank=same;inst;hosts;} hosts->mgmt; }
+trunk->inst;trunk->hosts; } win->sw;pi->sw;gw->sw; }
